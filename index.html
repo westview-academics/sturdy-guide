@@ -2227,30 +2227,37 @@ function syncAllDashboardButtons() {
             typing();
         }
 
-        document.querySelectorAll('#sections-container button[data-key]').forEach(btn => {
+        function sanitizeLinkUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return '';
+    let clean = rawUrl.trim();
+    const mdMatch = clean.match(/^\[[^\]]*\]\(([^)]+)\)$/);
+    if (mdMatch) clean = mdMatch[1].trim();
+    return clean.replace(/^<|>$/g, '').replace(/^(https?:\/\/)\s+/i, '$1');
+}
+
+document.querySelectorAll('#sections-container button[data-key]').forEach(btn => {
     btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-key');
         const urlInput = document.getElementById("url-target");
         const preset = LINK_PRESETS[key];
-        if (urlInput && preset) {
-            urlInput.dataset.actualUrl = preset.url;
-            typeWriter(urlInput, preset.url, 12, () => {
+        const cleanUrl = sanitizeLinkUrl(preset && preset.url);
+
+        if (!cleanUrl) {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            btn.classList.add('opacity-40', 'cursor-not-allowed');
+            showToast("Link Disabled", `${btn.textContent.trim()} has no link assigned.`);
+            return;
+        }
+
+        if (urlInput) {
+            urlInput.dataset.actualUrl = cleanUrl;
+            typeWriter(urlInput, cleanUrl, 12, () => {
                 showToast("Session Loaded", "Link ready and secured.");
             });
         }
     });
 });
-
-        const urlTarget = document.getElementById('url-target');
-        if (urlTarget) {
-            urlTarget.addEventListener('input', () => { delete urlTarget.dataset.actualUrl; });
-            urlTarget.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    triggerEmbedder();
-                }
-            });
-        }
 
         const clearBtn = document.getElementById('clear-btn');
         if (clearBtn) {

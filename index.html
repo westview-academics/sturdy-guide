@@ -2157,16 +2157,16 @@ function syncAllDashboardButtons() {
         if (closeSettings && settingsModal) closeSettings.addEventListener('click', () => settingsModal.classList.replace('flex', 'hidden'));
 
         const optWeather = document.getElementById('opt-weather');
-        if (optWeather) {
-            optWeather.addEventListener('change', () => {
-                const weatherDisplay = document.getElementById('weather-display');
-                const hourlyContainer = document.getElementById('hourly-outlook-container');
-                const show = optWeather.checked;
-                if (weatherDisplay) weatherDisplay.style.display = show ? 'flex' : 'none';
-                if (hourlyContainer) hourlyContainer.style.display = show ? 'flex' : 'none';
-                if (show) fetchWeather();
-            });
-        }
+if (optWeather) {
+    optWeather.addEventListener('change', () => {
+        const weatherWidget = document.getElementById('weather-widget');
+        const hourlyPanel = document.getElementById('hourly-forecast-panel');
+        const show = optWeather.checked;
+        if (weatherWidget) weatherWidget.style.display = show ? '' : 'none';
+        if (hourlyPanel && !show) hourlyPanel.classList.add('hidden');
+        if (show) fetchWeather();
+    });
+}
 
         const pickerBg = document.getElementById('picker-bg');
         const pickerText = document.getElementById('picker-text');

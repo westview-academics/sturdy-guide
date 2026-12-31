@@ -1247,12 +1247,12 @@
     // Fetch Live Weather & Forecast Function
     let cachedForecastData = null;
     function fetchWeather() {
-        const weatherDisplay = document.getElementById('weather-display');
-        const optWeather = document.getElementById('opt-weather');
-        if (weatherDisplay && optWeather) {
-            weatherDisplay.style.display = optWeather.checked ? 'flex' : 'none';
-            if (!optWeather.checked) return;
-        }
+        const weatherWidget = document.getElementById('weather-widget');
+const optWeather = document.getElementById('opt-weather');
+if (weatherWidget && optWeather) {
+    weatherWidget.style.display = optWeather.checked ? '' : 'none';
+    if (!optWeather.checked) return;
+}
 
         if (!navigator.geolocation) {
             document.getElementById('weather-desc').textContent = "Geolocation unavailable";
@@ -2428,4 +2428,3 @@ document.querySelectorAll('#sections-container button[data-key]').forEach(btn =>
 </script>
 </body>
 </html>
-
